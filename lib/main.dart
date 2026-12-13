@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'providers/auth_provider.dart';
+import 'screens/sign_in_screen.dart';
 import 'screens/main_screen.dart';
 
 void main() {
@@ -11,14 +14,32 @@ class NusaLekaApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'NUSALEKA',
-      theme: ThemeData(
-        fontFamily: 'Roboto',
-        scaffoldBackgroundColor: const Color(0xFFFFF9EF),
+    return ChangeNotifierProvider(
+      create: (_) => AuthProvider(),
+      child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        title: 'NUSALEKA',
+        theme: ThemeData(
+          fontFamily: 'Roboto',
+          scaffoldBackgroundColor: const Color(0xFFFFF9EF),
+          colorScheme: ColorScheme.fromSeed(
+            seedColor: const Color(0xFF8B5E3C),
+            surface: const Color(0xFFFFF9EF),
+          ),
+        ),
+        home: const AuthWrapper(),
       ),
-      home: const MainScreen(),
     );
+  }
+}
+
+/// Mengarahkan pengguna ke MainScreen jika sudah login, atau SignInScreen jika belum.
+class AuthWrapper extends StatelessWidget {
+  const AuthWrapper({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final isLoggedIn = context.watch<AuthProvider>().isLoggedIn;
+    return isLoggedIn ? const MainScreen() : const SignInScreen();
   }
 }
