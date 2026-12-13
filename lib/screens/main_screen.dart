@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import '../widgets/nusaleka_app_bar.dart';
 import 'home_screen.dart';
 import 'legend_list_screen.dart';
+import 'search_screen.dart';
+import 'favorite_screen.dart';
 
 /// Kerangka navigasi utama aplikasi NUSALEKA menggunakan BottomNavigationBar.
 /// Sengaja tidak memasang AppBar di level MainScreen agar tab yang sudah
@@ -32,24 +34,8 @@ class _MainScreenState extends State<MainScreen> {
     final pages = <Widget>[
       HomeScreen(onTabChange: _onTabChange),
       const LegendListScreen(),
-      _PlaceholderTabScreen(
-        subtitle: 'Cari',
-        icon: Icons.search_rounded,
-        title: 'Cari Cerita Nusantara',
-        description:
-            'Halaman pencarian khusus sedang disiapkan oleh anggota tim lain. Anda tetap dapat mencari cerita melalui tab Legenda.',
-        actionLabel: 'Buka Daftar Legenda',
-        onActionTap: () => _onTabChange(1),
-      ),
-      _PlaceholderTabScreen(
-        subtitle: 'Favorit',
-        icon: Icons.favorite_outline_rounded,
-        title: 'Favorit Saya',
-        description:
-            'Daftar legenda tersimpan akan terhubung dengan FavoriteProvider setelah halaman Favorit selesai dibuat oleh anggota tim lain.',
-        actionLabel: 'Kembali ke Beranda',
-        onActionTap: () => _onTabChange(0),
-      ),
+      const SearchScreen(),
+      const FavoriteScreen(),
     ];
 
     return Scaffold(

@@ -38,9 +38,8 @@ class _DetailScreenState extends State<DetailScreen> {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_noteKey, _noteController.text.trim());
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Catatan disimpan')),
-    );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(const SnackBar(content: Text('Catatan disimpan')));
   }
 
   Future<void> _deleteNote() async {
@@ -48,9 +47,8 @@ class _DetailScreenState extends State<DetailScreen> {
     await prefs.remove(_noteKey);
     if (!mounted) return;
     setState(() => _noteController.clear());
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Catatan dihapus')),
-    );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(const SnackBar(content: Text('Catatan dihapus')));
   }
 
   @override
@@ -99,7 +97,7 @@ class _DetailScreenState extends State<DetailScreen> {
                 Hero(
                   tag: widget.heroTag,
                   child: LegendImage(
-                    asset: legend.imageAsset,
+                    imagePath: legend.imageAsset,
                     width: double.infinity,
                     height: 230,
                   ),
@@ -113,8 +111,9 @@ class _DetailScreenState extends State<DetailScreen> {
                   left: 16,
                   bottom: 16,
                   child: RegionChip(
-                    text: '${legend.region} • ${legend.place}',
-                    withPin: true,
+                    region: '${legend.region} • ${legend.place}',
+                    isSelected: false,
+                    onTap: () {},
                   ),
                 ),
               ],
