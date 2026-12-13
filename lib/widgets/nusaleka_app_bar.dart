@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../providers/auth_provider.dart';
+import '../screens/sign_in_screen.dart';
+import '../screens/sign_up_screen.dart';
 
 /// AppBar khusus aplikasi NUSALEKA dengan judul terpusat dan tombol profil
-/// yang membuka lembar informasi singkat dari bawah layar.
+/// yang terhubung dengan AuthProvider untuk fitur Masuk, Daftar, dan Keluar.
 class NusalekaAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String subtitle;
 
@@ -14,6 +18,15 @@ class NusalekaAppBar extends StatelessWidget implements PreferredSizeWidget {
   Size get preferredSize => const Size.fromHeight(kToolbarHeight);
 
   void _showProfileSheet(BuildContext context) {
+    final authProvider = context.read<AuthProvider>();
+    final isLoggedIn = authProvider.isLoggedIn;
+    final userName = authProvider.userName.isNotEmpty
+        ? authProvider.userName
+        : 'Pembaca NUSALEKA';
+    final userEmail = authProvider.userEmail.isNotEmpty
+        ? authProvider.userEmail
+        : 'Mode Tamu — jelajahi legenda Nusantara';
+
     showModalBottomSheet<void>(
       context: context,
       backgroundColor: const Color(0xFFFFF9EF),
@@ -54,22 +67,24 @@ class NusalekaAppBar extends StatelessWidget implements PreferredSizeWidget {
                       ),
                     ),
                     const SizedBox(width: 14),
-                    const Expanded(
+                    Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Pembaca NUSALEKA',
-                            style: TextStyle(
+                            isLoggedIn ? userName : 'Pembaca NUSALEKA',
+                            style: const TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
                               color: Color(0xFF654027),
                             ),
                           ),
-                          SizedBox(height: 2),
+                          const SizedBox(height: 2),
                           Text(
-                            'Mode Tamu — jelajahi legenda Nusantara',
-                            style: TextStyle(
+                            isLoggedIn
+                                ? userEmail
+                                : 'Mode Tamu — jelajahi legenda Nusantara',
+                            style: const TextStyle(
                               fontSize: 12,
                               color: Color(0xFF80664F),
                             ),
@@ -88,9 +103,11 @@ class NusalekaAppBar extends StatelessWidget implements PreferredSizeWidget {
                     borderRadius: BorderRadius.circular(14),
                     border: Border.all(color: const Color(0xFFE6D9C7)),
                   ),
-                  child: const Text(
-                    'NUSALEKA menyajikan koleksi cerita rakyat dan legenda dari berbagai daerah di Indonesia. Fitur masuk dan sinkronisasi akun akan dihubungkan pada tahap integrasi tim.',
-                    style: TextStyle(
+                  child: Text(
+                    isLoggedIn
+                        ? 'Akun Anda aktif. Selamat menikmati koleksi cerita rakyat dan legenda Nusantara di NUSALEKA.'
+                        : 'Masuk atau daftar akun untuk menyimpan cerita favorit dan catatan bacaan Anda.',
+                    style: const TextStyle(
                       fontSize: 12,
                       color: Color(0xFF80664F),
                       height: 1.5,
@@ -98,22 +115,87 @@ class NusalekaAppBar extends StatelessWidget implements PreferredSizeWidget {
                   ),
                 ),
                 const SizedBox(height: 16),
-                SizedBox(
-                  width: double.infinity,
-                  child: ElevatedButton(
-                    onPressed: () => Navigator.pop(sheetContext),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFFA6402A),
-                      foregroundColor: Colors.white,
-                      elevation: 0,
-                      padding: const EdgeInsets.symmetric(vertical: 12),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
+                if (isLoggedIn) ...[
+                  SizedBox(
+                    width: double.infinity,
+                    child: ElevatedButton.icon(
+                      onPressed: () async {
+                        Navigator.pop(sheetContext);
+                        await authProvider.signOut();
+                        if (!context.mounted) return;
+                        Navigator.pushAndRemoveUntil(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const SignInScreen(),
+                          ),
+                          (route) => false,
+                        );
+                      },
+                      icon: const Icon(Icons.logout, size: 18),
+                      label: const Text('Keluar Akun'),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: const Color(0xFFA6402A),
+                        foregroundColor: Colors.white,
+                        elevation: 0,
+                        padding: const EdgeInsets.symmetric(vertical: 12),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
                       ),
                     ),
-                    child: const Text('Tutup'),
                   ),
-                ),
+                ] else ...[
+                  Row(
+                    children: [
+                      Expanded(
+                        child: OutlinedButton(
+                          onPressed: () {
+                            Navigator.pop(sheetContext);
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => const SignUpScreen(),
+                              ),
+                            );
+                          },
+                          style: OutlinedButton.styleFrom(
+                            foregroundColor: const Color(0xFF654027),
+                            side: const BorderSide(color: Color(0xFF654027)),
+                            padding: const EdgeInsets.symmetric(vertical: 12),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                          ),
+                          child: const Text('Daftar Akun'),
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: ElevatedButton(
+                          onPressed: () {
+                            Navigator.pop(sheetContext);
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => const SignInScreen(),
+                              ),
+                            );
+                          },
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: const Color(0xFFA6402A),
+                            foregroundColor: Colors.white,
+                            elevation: 0,
+                            padding: const EdgeInsets.symmetric(vertical: 12),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                          ),
+                          child: const Text('Masuk'),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
               ],
             ),
           ),
@@ -129,7 +211,6 @@ class NusalekaAppBar extends StatelessWidget implements PreferredSizeWidget {
       elevation: 0,
       surfaceTintColor: Colors.transparent,
       centerTitle: true,
-      // Menyediakan ruang kiri seimbang agar judul tetap berada tepat di tengah.
       leading: const SizedBox(width: 48),
       title: Column(
         mainAxisSize: MainAxisSize.min,
