@@ -1,4 +1,4 @@
-class Legenda {
+class Legend {
   final String id;
   final String title;
   final String region;
@@ -13,7 +13,7 @@ class Legenda {
   final double rating;
   final String readers;
 
-  const Legenda({
+  const Legend({
     required this.id,
     required this.title,
     required this.region,

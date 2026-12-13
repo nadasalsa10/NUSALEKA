@@ -1,4 +1,4 @@
-import 'package:nusaleka/models/legenda.dart';
+import 'package:nusaleka/models/legend.dart';
 
 // Daftar daerah untuk chip filter ('Semua' ditambahkan di tiap halaman)
 const List<String> regionList = [
@@ -12,8 +12,8 @@ const List<String> regionList = [
   'Papua',
 ];
 
-const List<Legenda> legendaList = [
-  Legenda(
+const List<Legend> legendList = [
+  Legend(
     id: 'malin-kundang',
     title: 'Malin Kundang',
     region: 'Sumatera Barat',
@@ -31,7 +31,7 @@ const List<Legenda> legendaList = [
     rating: 4.8,
     readers: '1.2k',
   ),
-  Legenda(
+  Legend(
     id: 'sangkuriang',
     title: 'Sangkuriang',
     region: 'Jawa Barat',
@@ -49,7 +49,7 @@ const List<Legenda> legendaList = [
     rating: 4.8,
     readers: '980',
   ),
-  Legenda(
+  Legend(
     id: 'danau-toba',
     title: 'Legenda Danau Toba',
     region: 'Sumatera Utara',
@@ -68,7 +68,7 @@ const List<Legenda> legendaList = [
     rating: 4.9,
     readers: '1.4k',
   ),
-  Legenda(
+  Legend(
     id: 'roro-jonggrang',
     title: 'Roro Jonggrang',
     region: 'Jawa Tengah',
@@ -86,7 +86,7 @@ const List<Legenda> legendaList = [
     rating: 4.7,
     readers: '870',
   ),
-  Legenda(
+  Legend(
     id: 'timun-mas',
     title: 'Timun Mas',
     region: 'Jawa Tengah',
