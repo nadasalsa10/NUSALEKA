@@ -1,11 +1,11 @@
-
 import 'package:flutter/material.dart';
-import 'screens/legend_list_screen.dart';
+import 'screens/main_screen.dart';
 
 void main() {
   runApp(const NusaLekaApp());
 }
 
+/// Widget akar aplikasi NUSALEKA yang mengatur tema dan halaman awal.
 class NusaLekaApp extends StatelessWidget {
   const NusaLekaApp({super.key});
 
@@ -18,7 +18,7 @@ class NusaLekaApp extends StatelessWidget {
         fontFamily: 'Roboto',
         scaffoldBackgroundColor: const Color(0xFFFFF9EF),
       ),
-      home: const LegendListScreen(),
+      home: const MainScreen(),
     );
   }
 }
