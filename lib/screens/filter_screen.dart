@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import '../widgets/card_helpers.dart';
 import '../widgets/region_chip.dart';
 import '../widgets/filter_result_card.dart';
 
@@ -252,15 +253,11 @@ class _FilterScreenState extends State<FilterScreen> {
                 imagePath: legend['imagePath']!,
                 readTime: legend['readTime']!,
                 isFavorite: favoriteLegends.contains(title),
-                onTap: () {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text(
-                        'Cerita $title dipilih.',
-                      ),
-                    ),
-                  );
-                },
+                onTap: () => openLegendDetail(
+                  context,
+                  legend,
+                  'filter-result-$title',
+                ),
                 onFavoriteTap: () {
                   setState(() {
                     if (favoriteLegends.contains(title)) {

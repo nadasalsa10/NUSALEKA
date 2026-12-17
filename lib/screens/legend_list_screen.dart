@@ -1,19 +1,18 @@
-
 import 'package:flutter/material.dart';
+
 import 'filter_screen.dart';
+import '../widgets/card_helpers.dart';
 import '../widgets/legend_list_card.dart';
 
 class LegendListScreen extends StatefulWidget {
   const LegendListScreen({super.key});
 
   @override
-  State<LegendListScreen> createState() =>
-      _LegendListScreenState();
+  State<LegendListScreen> createState() => _LegendListScreenState();
 }
 
 class _LegendListScreenState extends State<LegendListScreen> {
-  final TextEditingController searchController =
-      TextEditingController();
+  final TextEditingController searchController = TextEditingController();
 
   String searchQuery = '';
 
@@ -23,24 +22,21 @@ class _LegendListScreenState extends State<LegendListScreen> {
     {
       'title': 'Malin Kundang',
       'region': 'Sumatera Barat',
-      'description':
-          'Kisah seorang anak yang durhaka kepada ibunya hingga mendapatkan hukuman.',
+      'description': 'Kisah seorang anak yang durhaka kepada ibunya hingga mendapatkan hukuman.',
       'imagePath': 'assets/images/malin_kundang.png',
       'readTime': '7 menit baca',
     },
     {
       'title': 'Sangkuriang',
       'region': 'Jawa Barat',
-      'description':
-          'Kisah Sangkuriang dan asal mula terbentuknya Gunung Tangkuban Perahu.',
+      'description': 'Kisah Sangkuriang dan asal mula terbentuknya Gunung Tangkuban Perahu.',
       'imagePath': 'assets/images/sangkuriang.png',
       'readTime': '8 menit baca',
     },
     {
       'title': 'Legenda Danau Toba',
       'region': 'Sumatera Utara',
-      'description':
-          'Cerita rakyat tentang asal mula terbentuknya Danau Toba.',
+      'description': 'Cerita rakyat tentang asal mula terbentuknya Danau Toba.',
       'imagePath': 'assets/images/danau_toba.png',
       'readTime': '10 menit baca',
     },
@@ -132,15 +128,10 @@ class _LegendListScreenState extends State<LegendListScreen> {
                 color: Color(0xFF9A886F),
                 fontSize: 13,
               ),
-              prefixIcon: const Icon(
-                Icons.search,
-                color: Color(0xFF80664F),
-              ),
+              prefixIcon: const Icon(Icons.search, color: Color(0xFF80664F)),
               filled: true,
               fillColor: Colors.white,
-              contentPadding: const EdgeInsets.symmetric(
-                vertical: 12,
-              ),
+              contentPadding: const EdgeInsets.symmetric(vertical: 12),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
                 borderSide: BorderSide.none,
@@ -154,21 +145,15 @@ class _LegendListScreenState extends State<LegendListScreen> {
             onPressed: () {
               Navigator.push(
                 context,
-                MaterialPageRoute(
-                  builder: (context) => const FilterScreen(),
-                ),
+                MaterialPageRoute(builder: (context) => const FilterScreen()),
               );
             },
             icon: const Icon(Icons.tune),
             label: const Text('Filter Daerah'),
             style: OutlinedButton.styleFrom(
               foregroundColor: const Color(0xFF654027),
-              side: const BorderSide(
-                color: Color(0xFFE6D9C7),
-              ),
-              padding: const EdgeInsets.symmetric(
-                vertical: 12,
-              ),
+              side: const BorderSide(color: Color(0xFFE6D9C7)),
+              padding: const EdgeInsets.symmetric(vertical: 12),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(10),
               ),
@@ -190,10 +175,7 @@ class _LegendListScreenState extends State<LegendListScreen> {
               ),
               Text(
                 '${searchResults.length} Cerita',
-                style: const TextStyle(
-                  fontSize: 12,
-                  color: Color(0xFF80664F),
-                ),
+                style: const TextStyle(fontSize: 12, color: Color(0xFF80664F)),
               ),
             ],
           ),
@@ -206,10 +188,7 @@ class _LegendListScreenState extends State<LegendListScreen> {
               child: Center(
                 child: Text(
                   'Cerita tidak ditemukan.',
-                  style: TextStyle(
-                    color: Color(0xFF80664F),
-                    fontSize: 13,
-                  ),
+                  style: TextStyle(color: Color(0xFF80664F), fontSize: 13),
                 ),
               ),
             )
@@ -224,15 +203,11 @@ class _LegendListScreenState extends State<LegendListScreen> {
                 imagePath: legend['imagePath']!,
                 readTime: legend['readTime']!,
                 isFavorite: favoriteLegends.contains(title),
-                onTap: () {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text(
-                        'Cerita $title dipilih.',
-                      ),
-                    ),
-                  );
-                },
+                onTap: () => openLegendDetail(
+                  context,
+                  legend,
+                  'legend-list-$title',
+                ),
                 onFavoriteTap: () {
                   setState(() {
                     if (favoriteLegends.contains(title)) {

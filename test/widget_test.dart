@@ -1,30 +1,69 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:nusaleka/main.dart';
+import 'package:provider/provider.dart';
+import 'package:nusaleka/providers/favorite_provider.dart';
+import 'package:nusaleka/screens/legend_list_screen.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+  });
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+  testWidgets('selecting a legend opens its complete story', (tester) async {
+    await tester.pumpWidget(
+      ChangeNotifierProvider(
+        create: (_) => FavoriteProvider(),
+        child: const MaterialApp(home: LegendListScreen()),
+      ),
+    );
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    final readButton = find.text('Baca cerita').first;
+    await tester.ensureVisible(readButton);
+    await tester.tap(readButton);
+    await tester.pumpAndSettle();
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(find.text('Pembaca Cerita'), findsOneWidget);
+    expect(
+      find.text(
+        'Dahulu di perkampungan nelayan Pantai Air Manis, hiduplah '
+        'seorang janda bernama Mande Rubayah bersama putra tunggalnya, '
+        'Malin Kundang. Mereka hidup sederhana tetapi saling menyayangi. '
+        'Setelah dewasa, Malin memutuskan merantau dengan menumpang kapal '
+        'saudagar demi mengubah nasib.',
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('selecting a filtered legend opens its complete story', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      ChangeNotifierProvider(
+        create: (_) => FavoriteProvider(),
+        child: const MaterialApp(home: LegendListScreen()),
+      ),
+    );
+
+    await tester.tap(find.text('Filter Daerah'));
+    await tester.pumpAndSettle();
+
+    final readButton = find.text('Baca cerita').first;
+    await tester.ensureVisible(readButton);
+    await tester.tap(readButton);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Pembaca Cerita'), findsOneWidget);
+    expect(
+      find.text(
+        'Dahulu di perkampungan nelayan Pantai Air Manis, hiduplah '
+        'seorang janda bernama Mande Rubayah bersama putra tunggalnya, '
+        'Malin Kundang. Mereka hidup sederhana tetapi saling menyayangi. '
+        'Setelah dewasa, Malin memutuskan merantau dengan menumpang kapal '
+        'saudagar demi mengubah nasib.',
+      ),
+      findsOneWidget,
+    );
   });
 }
